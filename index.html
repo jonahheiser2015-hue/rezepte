@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1f2937" />
+    <title>Meine Rezepte</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="brand" id="homeButton" type="button" aria-label="Zur Startseite">
+        Meine Rezepte
+      </button>
+      <button class="add-button" id="addRecipeButton" type="button">+ Rezept hinzufügen</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">DEINE REZEPTSAMMLUNG</p>
+        <h1>Was möchtest du kochen?</h1>
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Rezept oder Zutat suchen..." />
+        </label>
+      </section>
+
+      <section class="content">
+        <div class="section-heading">
+          <h2 id="listTitle">Alle Rezepte</h2>
+          <span id="recipeCount"></span>
+        </div>
+        <div class="category-list" id="categoryList" aria-label="Kategorien"></div>
+        <div class="recipe-grid" id="recipeGrid"></div>
+      </section>
+    </main>
+
+    <dialog id="recipeDialog">
+      <form id="recipeForm">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">NEUES REZEPT</p>
+            <h2>Rezept hinzufügen</h2>
+          </div>
+          <button class="icon-button" id="closeDialogButton" type="button" aria-label="Schließen">×</button>
+        </div>
+
+        <label>
+          Name
+          <input name="title" required maxlength="80" placeholder="z. B. Tomatensuppe" />
+        </label>
+        <label>
+          Kategorie
+          <select name="category" required>
+            <option>Frühstück</option>
+            <option>Mittagessen</option>
+            <option>Abendessen</option>
+            <option>Nachtisch</option>
+            <option>Snack</option>
+            <option>Vegetarisch</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>
+            Dauer
+            <input name="time" type="number" required min="1" max="1440" placeholder="30" />
+          </label>
+          <label>
+            Portionen
+            <input name="servings" type="number" required min="1" max="100" value="2" />
+          </label>
+        </div>
+        <label>
+          Zutaten
+          <textarea name="ingredients" required rows="4" placeholder="1 Dose Tomaten&#10;1 Zwiebel&#10;200 ml Sahne"></textarea>
+        </label>
+        <label>
+          Zubereitung
+          <textarea name="instructions" required rows="5" placeholder="Zwiebel würfeln und anbraten..."></textarea>
+        </label>
+        <button class="save-button" type="submit">Rezept speichern</button>
+      </form>
+    </dialog>
+
+    <dialog id="detailDialog">
+      <article id="recipeDetails"></article>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
