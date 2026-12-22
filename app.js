@@ -4,6 +4,15 @@ const categories = ["Alle", "Frühstück", "Mittagessen", "Abendessen", "Nachtis
 
 const starterRecipes = [
   {
+    id: "starter-puddingplaetzchen",
+    title: "Puddingplätzchen",
+    category: "Nachtisch",
+    time: 30,
+    servings: 1,
+    ingredients: ["100 g weiche Butter", "40 g Puderzucker, plus etwas zum Bestreuen", "1 Päckchen Vanillezucker", "1 Päckchen Puddingpulver (Vanille oder Schoko)", "100 g Mehl"],
+    instructions: ["Butter schaumig schlagen und 40 g Puderzucker sowie Vanillezucker unterrühren.", "Puddingpulver und Mehl unterkneten und den Teig 1 Stunde kalt stellen.", "Kleine Kugeln formen und mit einer Gabel eindrücken.", "Bei 180 °C Ober-/Unterhitze 10–12 Minuten backen.", "Abkühlen lassen und mit Puderzucker bestreuen."]
+  },
+  {
     id: "starter-pasta",
     title: "Pasta mit Tomaten",
     category: "Abendessen",
@@ -59,7 +68,11 @@ function loadRecipes() {
 
   try {
     const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) ? parsed : [...starterRecipes];
+    if (!Array.isArray(parsed)) return [...starterRecipes];
+
+    const savedIds = new Set(parsed.map((recipe) => recipe.id));
+    const missingStarters = starterRecipes.filter((recipe) => !savedIds.has(recipe.id));
+    return [...parsed, ...missingStarters];
   } catch {
     return [...starterRecipes];
   }
