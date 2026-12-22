@@ -4,10 +4,19 @@ const categories = ["Alle", "Frühstück", "Mittagessen", "Abendessen", "Nachtis
 
 const starterRecipes = [
   {
+    id: "starter-after-eight",
+    title: "After Eight Plätzchen",
+    category: "Nachtisch",
+    time: 150,
+    servings: 1,
+    ingredients: ["50 g Minz-Tafeln", "125 g Butter", "50 g Puderzucker", "1 Ei", "230 g Mehl", "20 g Kakao", "100 g Kuvertüre (weiß)", "1 Prise Salz"],
+    instructions: ["Täfelchen würfeln und mit weicher Butter in Flöckchen, dem Puderzucker und Salz verkneten.", "Das Ei gut unterrühren, dann Mehl und Kakao zugeben und kurz kneten.", "Den Teig 2 Stunden in Folie gewickelt kalt stellen.", "Ausrollen und ausstechen.", "12 Minuten bei 150 °C backen.", "Mit weißer Kuvertüre verzieren."]
+  },
+  {
     id: "starter-puddingplaetzchen",
     title: "Puddingplätzchen",
     category: "Nachtisch",
-    time: 30,
+    time: 90,
     servings: 1,
     ingredients: ["100 g weiche Butter", "40 g Puderzucker, plus etwas zum Bestreuen", "1 Päckchen Vanillezucker", "1 Päckchen Puddingpulver (Vanille oder Schoko)", "100 g Mehl"],
     instructions: ["Butter schaumig schlagen und 40 g Puderzucker sowie Vanillezucker unterrühren.", "Puddingpulver und Mehl unterkneten und den Teig 1 Stunde kalt stellen.", "Kleine Kugeln formen und mit einer Gabel eindrücken.", "Bei 180 °C Ober-/Unterhitze 10–12 Minuten backen.", "Abkühlen lassen und mit Puderzucker bestreuen."]
