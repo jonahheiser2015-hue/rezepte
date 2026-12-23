@@ -10,7 +10,8 @@ const starterRecipes = [
     time: 45,
     servings: 8,
     ingredients: ["1 kg Hackfleisch, Rind oder gemischt", "1 Liter passierte Tomaten", "3 EL Tomatenmark", "1 große Zwiebel", "1 Knoblauchzehe", "1 EL Zucker", "3 TL Brühenpulver", "2 EL Oregano", "1 Lorbeerblatt", "50 ml Milch", "Salz", "Frisch gemahlener Pfeffer", "Optional: 50 ml Rotwein", "Optional: etwa 750 g ungekochte Pasta"],
-    instructions: ["Zwiebel und Knoblauch schälen und fein würfeln.", "Einen großen Topf oder eine hohe Pfanne erhitzen. Das Hackfleisch ohne Öl kräftig anbraten, bis es Farbe bekommt.", "Zwiebelwürfel zugeben und glasig werden lassen, dann den Knoblauch kurz mitanschwitzen.", "Tomatenmark und Zucker einrühren und kurz zerlaufen lassen.", "Wer mag, mit 50 ml Rotwein ablöschen und kurz einkochen lassen. Alternativ direkt die passierten Tomaten zugeben.", "Brühenpulver, Oregano und Lorbeerblatt einrühren. Die Soße bei niedriger Hitze etwa 30 Minuten sanft köcheln lassen und gelegentlich umrühren.", "Zum Schluss die Milch unterrühren und die Soße mit Salz und frisch gemahlenem Pfeffer abschmecken. Lorbeerblatt entfernen.", "Pasta nach Packungsangabe kochen. Für besonders cremige Bolognese die Pasta ein bis zwei Minuten vor al dente tropfnass direkt in die Soße geben und dort fertig garen."]
+    instructions: ["Zwiebel und Knoblauch schälen und fein würfeln.", "Einen großen Topf oder eine hohe Pfanne erhitzen. Das Hackfleisch ohne Öl kräftig anbraten, bis es Farbe bekommt.", "Zwiebelwürfel zugeben und glasig werden lassen, dann den Knoblauch kurz mitanschwitzen.", "Tomatenmark und Zucker einrühren und kurz zerlaufen lassen.", "Wer mag, mit 50 ml Rotwein ablöschen und kurz einkochen lassen. Alternativ direkt die passierten Tomaten zugeben.", "Brühenpulver, Oregano und Lorbeerblatt einrühren. Die Soße bei niedriger Hitze etwa 30 Minuten sanft köcheln lassen und gelegentlich umrühren.", "Zum Schluss die Milch unterrühren und die Soße mit Salz und frisch gemahlenem Pfeffer abschmecken. Lorbeerblatt entfernen.", "Pasta nach Packungsangabe kochen. Für besonders cremige Bolognese die Pasta ein bis zwei Minuten vor al dente tropfnass direkt in die Soße geben und dort fertig garen."],
+    tip: "Am besten schmeckt uns die Bolognese, wenn die Pasta ein bis zwei Minuten vor al dente tropfnass direkt in die Soße gegeben wird und dort fertig gart. Die Stärke der Nudeln macht die Soße besonders cremig. Für diese Menge passen etwa 750 g ungekochte Pasta sehr gut, wenn alles direkt miteinander vermengt wird. Dazu passt klassisch ein Rotwein, zum Beispiel ein Chianti Classico."
   },
   {
     id: "starter-after-eight",
@@ -88,9 +89,10 @@ function loadRecipes() {
     const parsed = JSON.parse(saved);
     if (!Array.isArray(parsed)) return [...starterRecipes];
 
+    const starterById = new Map(starterRecipes.map((recipe) => [recipe.id, recipe]));
     const savedIds = new Set(parsed.map((recipe) => recipe.id));
     const missingStarters = starterRecipes.filter((recipe) => !savedIds.has(recipe.id));
-    return [...parsed, ...missingStarters];
+    return [...parsed.map((recipe) => starterById.get(recipe.id) || recipe), ...missingStarters];
   } catch {
     return [...starterRecipes];
   }
@@ -178,6 +180,7 @@ function openRecipe(id) {
     <ul>${ingredients}</ul>
     <h3>Zubereitung</h3>
     <ol>${instructions}</ol>
+    ${recipe.tip ? `<h3>Tipp</h3><p>${escapeHtml(recipe.tip)}</p>` : ""}
   `;
 
   detailDialog.showModal();
