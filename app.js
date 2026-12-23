@@ -4,6 +4,15 @@ const categories = ["Alle", "Frühstück", "Mittagessen", "Abendessen", "Nachtis
 
 const starterRecipes = [
   {
+    id: "starter-bolognese",
+    title: "Bolognese",
+    category: "Abendessen",
+    time: 45,
+    servings: 8,
+    ingredients: ["1 kg Hackfleisch, Rind oder gemischt", "1 Liter passierte Tomaten", "3 EL Tomatenmark", "1 große Zwiebel", "1 Knoblauchzehe", "1 EL Zucker", "3 TL Brühenpulver", "2 EL Oregano", "1 Lorbeerblatt", "50 ml Milch", "Salz", "Frisch gemahlener Pfeffer", "Optional: 50 ml Rotwein", "Optional: etwa 750 g ungekochte Pasta"],
+    instructions: ["Zwiebel und Knoblauch schälen und fein würfeln.", "Einen großen Topf oder eine hohe Pfanne erhitzen. Das Hackfleisch ohne Öl kräftig anbraten, bis es Farbe bekommt.", "Zwiebelwürfel zugeben und glasig werden lassen, dann den Knoblauch kurz mitanschwitzen.", "Tomatenmark und Zucker einrühren und kurz zerlaufen lassen.", "Wer mag, mit 50 ml Rotwein ablöschen und kurz einkochen lassen. Alternativ direkt die passierten Tomaten zugeben.", "Brühenpulver, Oregano und Lorbeerblatt einrühren. Die Soße bei niedriger Hitze etwa 30 Minuten sanft köcheln lassen und gelegentlich umrühren.", "Zum Schluss die Milch unterrühren und die Soße mit Salz und frisch gemahlenem Pfeffer abschmecken. Lorbeerblatt entfernen.", "Pasta nach Packungsangabe kochen. Für besonders cremige Bolognese die Pasta ein bis zwei Minuten vor al dente tropfnass direkt in die Soße geben und dort fertig garen."]
+  },
+  {
     id: "starter-after-eight",
     title: "After Eight Plätzchen",
     category: "Nachtisch",
